@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090f25">
+  <title>R Mayank Sen — Developer in Chennai</title>
+  <meta name="description" content="R Mayank Sen is a full-stack developer, cybersecurity student and Google Student Ambassador in Chennai. Explore his AI, Web3 and security projects and community work.">
+  <link rel="icon" href="assets/mayank.svg">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="assets/lakeside.woff">
+  <link rel="preload" as="image" href="assets/lake.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+  <script defer src="island.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 4h8v2h2v2h10v12H2V4zm2 2v4h6V8H8V6zm0 6v6h16v-6H4zm8-2h8-8z" fill-rule="evenodd"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2h11v2h2v2h2v2h2v14H4V2zm2 2v16h13V10h-6V4H6zm9 2v2h2V6h-2zM8 12h9v2H8zm0 4h7v2H8z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16v2h2v12h-2v2h-9v2H9v2H5v-4H4v-2H2V5h2V3zm0 2v12h3v3h1v-2h2v-1h10V5H4zm2 5h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.3 1.5h17.4q1.8 0 1.8 1.8v17.4q0 1.8-1.8 1.8H3.3q-1.8 0-1.8-1.8V3.3q0-1.8 1.8-1.8ZM4.6 9.3h3.1v10H4.6zM6.15 4.4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM9.7 9.3v10h3.1v-5c0-1.4.27-2.5 1.9-2.5 1.54 0 1.57 1.41 1.57 2.6v4.9h3.1v-5.5c0-2.69-.56-4.76-3.72-4.76-1.51 0-2.52.84-2.94 1.63h-.04V9.3Z"/></symbol>
+    <symbol id="twitter" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h6.2l5 6.7L19.1 2h2.5l-7.3 8.17L22.7 22h-6.2l-5.54-7.68L4.15 22H1.6l8.21-9.2L2 2zm3.56 1.77L17.4 20.23h1.8L7.35 3.77z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></g></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 2h8v2h3v3h2v6h-2v2h-2v2h-2v3h-2v2h-2v-2H9v-3H7v-2H5v-2H3V7h2V4h3zm1 5v6h6V7z"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M19 5v5h-5M5 19v-5h5M19 10a8 8 0 0 0-14-3m0 7a8 8 0 0 0 14 3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="spark" viewBox="0 0 18 18"><path d="M8 0h2v5h1v2h2v1h5v2h-5v1h-2v2h-1v5H8v-5H7v-2H5v-1H0V8h5V7h2V5h1z"/></symbol>
+  </svg>
+  <header id="header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#home" aria-label="Mayank, home">Mayank<span>.</span></a>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#events">Community</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-end">
+        <a class="talk" href="#contact"><svg><use href="#chat"/></svg>Let’s talk</a>
+        <button type="button" id="menu" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="name">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="scene">
+        <img class="wallpaper" src="assets/lake.webp" fetchpriority="high" alt="An orange tabby asleep beside a laptop on a lakeside deck at sunset." width="1672" height="941">
+        <div class="shine" aria-hidden="true"></div>
+        <div class="flies" aria-hidden="true"></div>
+        <button class="pet" type="button" aria-label="Pet the sleeping tabby"></button>
+      </div>
+      <div class="shell intro">
+        <p class="hello"><img src="assets/wave.svg" width="37" height="30" alt="">Hey, I’m</p>
+        <h1 id="name">R Mayank Sen<span>.</span></h1>
+        <p class="intro-copy">Full-stack developer and cybersecurity student building with <strong>AI</strong> and <strong>Web3</strong>.</p>
+        <div class="actions">
+          <a href="#projects" class="button primary"><svg><use href="#folder"/></svg>View projects</a>
+          <a href="assets/R-Mayank-Sen-Resume.pdf" class="button secondary" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Resume</a>
+        </div>
+      </div>
+      <div class="shell dock">
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+          <a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener" aria-label="X"><svg><use href="#twitter"/></svg></a>
+          <a href="mailto:mayanksen.cybsec@gmail.com" aria-label="Email Mayank"><svg><use href="#mail"/></svg></a>
+        </div>
+        <div class="scroll" aria-hidden="true"><i></i><i></i></div>
+        <button class="sound" type="button" aria-pressed="false" aria-label="Ambient music"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+      </div>
+    </section>
+
+    <section class="shell section projects" id="projects" aria-labelledby="project-title">
+      <div class="section-head">
+        <h2 id="project-title">Selected projects<span>.</span></h2>
+      </div>
+      <div class="categories" role="group" aria-label="Filter projects">
+        <button data-choice="all" aria-pressed="true">All projects</button>
+        <button data-choice="ai" aria-pressed="false">AI</button>
+        <button data-choice="web3" aria-pressed="false">Web3</button>
+        <button data-choice="security" aria-pressed="false">Security</button>
+        <button data-choice="app" aria-pressed="false">Web apps</button>
+        <button data-choice="demo" aria-pressed="false">Live demos</button>
+      </div>
+      <div class="project-grid">
+        <article class="project" data-id="sentinel" data-topics="ai security web3 demo">
+          <div class="art first"><img loading="lazy" src="assets/stories.webp" width="1254" height="1254" alt="A glowing violet shield in mountain ruins"></div>
+          <div class="project-info">
+            <h3>SentinelAI</h3>
+            <p>A firewall that checks an AI agent’s transactions before they run on Solana.</p>
+            <ul class="tags"><li>Rust</li><li>Anchor</li><li>TypeScript</li></ul>
+            <button class="open" aria-label="View SentinelAI project" aria-haspopup="dialog">View project<span aria-hidden="true">+</span></button>
+          </div>
+        </article>
+        <article class="project" data-id="fitgen" data-topics="ai app demo">
+          <div class="art second"><img loading="lazy" src="assets/stories.webp" width="1254" height="1254" alt="A golden trail through mountains at sunrise"></div>
+          <div class="project-info">
+            <h3>FitGenX-AI</h3>
+            <p>A fitness app that pairs GPS run tracking and workout logs with an AI coach.</p>
+            <ul class="tags"><li>React</li><li>Firebase</li><li>Vite</li></ul>
+            <button class="open" aria-label="View FitGenX-AI project" aria-haspopup="dialog">View project<span aria-hidden="true">+</span></button>
+          </div>
+        </article>
+        <article class="project" data-id="shadow" data-topics="security web3">
+          <div class="art first"><img loading="lazy" src="assets/stories-two.webp" width="1254" height="1254" alt="Three luminous keys in a moonlit forest"></div>
+          <div class="project-info">
+            <h3>ShadowSig</h3>
+            <p>Private approvals for a shared wallet. The chain can verify a quorum without listing who voted.</p>
+            <ul class="tags"><li>Rust</li><li>RISC Zero</li><li>Next.js</li></ul>
+            <button class="open" aria-label="View ShadowSig project" aria-haspopup="dialog">View project<span aria-hidden="true">+</span></button>
+          </div>
+        </article>
+        <article class="project" data-id="wipe" data-topics="security app demo">
+          <div class="art second"><img loading="lazy" src="assets/stories-two.webp" width="1254" height="1254" alt="A glowing check mark on a vintage computer screen"></div>
+          <div class="project-info">
+            <h3>SecureWipe</h3>
+            <p>A tool for IT teams to record drive erasure and verify certificates before recycling hardware.</p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>SHA-256</li></ul>
+            <button class="open" aria-label="View SecureWipe project" aria-haspopup="dialog">View project<span aria-hidden="true">+</span></button>
+          </div>
+        </article>
+        <article class="project" data-id="founder" data-topics="ai app">
+          <div class="art third"><img loading="lazy" src="assets/stories-two.webp" width="1254" height="1254" alt="A rocket lifting off above the city at sunset"></div>
+          <div class="project-info">
+            <h3>FounderFlow</h3>
+            <p>A workspace where founders can track cash runway, investor conversations and past decisions.</p>
+            <ul class="tags"><li>React</li><li>Node.js</li><li>TypeScript</li></ul>
+            <button class="open" aria-label="View FounderFlow project" aria-haspopup="dialog">View project<span aria-hidden="true">+</span></button>
+          </div>
+        </article>
+        <article class="project" data-id="mediflow" data-topics="app demo">
+          <div class="art third"><img loading="lazy" src="assets/stories.webp" width="1254" height="1254" alt="A hospital lit up under the night sky"></div>
+          <div class="project-info">
+            <h3>MediFlow</h3>
+            <p>A shared workspace for hospital teams, from booking appointments to billing.</p>
+            <ul class="tags"><li>React</li><li>Express</li><li>PostgreSQL</li></ul>
+            <button class="open" aria-label="View MediFlow project" aria-haspopup="dialog">View project<span aria-hidden="true">+</span></button>
+          </div>
+        </article>
+      </div>
+      <div class="experiments">
+        <h3>Side projects</h3>
+        <details data-topics="web3 app">
+          <summary><span><b>Bitcoin War</b>A live 3D view of the Bitcoin market</span><span>Three.js · WebSockets</span></summary>
+          <p>I wanted to see how a big order moves the market without watching a price chart. The app turns trades into a battle between bulls and bears. Larger trades trigger bigger effects, and you can switch camera angles to see the order book from above.</p>
+          <p>It uses exchange data over WebSockets and includes a simulated feed so the scene still works offline.</p>
+        </details>
+        <details data-topics="ai web3 security">
+          <summary><span><b>NEXORA</b>A Solana trading agent with spending limits</span><span>Rust · Solana</span></summary>
+          <p>In this devnet experiment, an AI model proposes trades and a separate Rust program decides whether they fit the rules. It checks the proposed size, price movement and age of the market data before a trade can proceed.</p>
+          <p>The wallet delegates trading permission while keeping withdrawals under the owner’s control.</p>
+        </details>
+      </div>
+      <span class="sr-only" role="status" id="filter-report"></span>
+    </section>
+    <section class="shell section skill-section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">Skills<span>.</span></h2>
+      </div>
+      <div class="skill-list">
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 2 12l7 7m6-14 7 7-7 7M14 3l-4 18"/></svg>
+          <h3>Languages</h3>
+          <p>TypeScript, JavaScript, Rust, Python, C, C++, SQL and Solidity.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM2 9h20M6 6h1m3 0h1M9 9v12"/></svg>
+          <h3>Full stack</h3>
+          <p>React, Next.js, Tailwind CSS, Redux Toolkit, Node.js, Express, FastAPI and Axum.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM8 12l3 3 5-6"/></svg>
+          <h3>AI &amp; security</h3>
+          <p>LLM applications, prompt engineering, threat detection, SHA-256 and NIST SP 800-88.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+          <h3>Web3</h3>
+          <p>Solana, Anchor, wallet adapters, Helius, MagicBlock, RISC Zero zkVM, Logos and Stellar.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0M3 6v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0"/></svg>
+          <h3>Data &amp; DevOps</h3>
+          <p>PostgreSQL, Supabase, Firestore, Redis, Docker, Kubernetes, Linux, CI/CD, Vitest and pytest.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8m-6 18v-2a6 5 0 0 1 12 0v2m1-17a4 4 0 0 1 0 7m2 3q5 1 5 6v1"/></svg>
+          <h3>Community &amp; growth</h3>
+          <p>Workshop hosting, developer mentoring, social media, partner outreach and growth experiments.</p>
+        </article>
+      </div>
+    </section>
+    <section class="shell section experience" id="experience" aria-labelledby="experience-title">
+      <div class="exp-lead">
+        <h2 id="experience-title">Experience<span>.</span></h2>
+        <p>I’ve represented Google, ArmorIQ and Stellar as an ambassador. My three internships taught me how product teams find their first users and learn from them.</p>
+        <a href="assets/R-Mayank-Sen-Resume.pdf" class="text-link" download><svg><use href="#file"/></svg>Download resume</a>
+      </div>
+      <div class="roles">
+        <div class="filters" role="group" aria-label="Experience category">
+          <button aria-pressed="true" aria-controls="work">Work</button>
+          <button aria-pressed="false" aria-controls="community">Leadership</button>
+        </div>
+        <div id="work">
+          <details open><summary><span><b>Google</b>Google Student Ambassador</span><span>Nov 2026 – Present</span></summary><p>I run workshops at SRM IST and create content that helps students use Google Cloud in their own projects.</p></details>
+          <details><summary><span><b>SpazorLabs</b>Growth Intern</span><span>Mar 2026 – Present</span></summary><p>I run growth experiments for AI products and look at how people respond to campaigns to decide what to try next.</p></details>
+          <details><summary><span><b>99th Floor</b>Social Media Manager &amp; Core Member</span><span>May 2025 – Present</span></summary><p>I manage <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener">@99thFloorIN</a> on X. As part of the core team, I cover events, coordinate announcements with partners and help host workshops, build days and hackathons.</p></details>
+          <details><summary><span><b>LinksUs</b>Growth Intern, Founder’s Office</span><span>Jul 2025 – Mar 2026</span></summary><p>I worked with the founder’s office on market research, campaign experiments and understanding how users engaged with the product.</p></details>
+          <details><summary><span><b>USDT Marketplace</b>Intern</span><span>Sep – Dec 2025</span></summary><p>I helped new users understand the marketplace through community conversations and educational social posts.</p></details>
+        </div>
+        <div id="community" hidden>
+          <details open><summary><span><b>ArmorIQ</b>Ambassador</span><span>Dec 2026 – May 2027</span></summary><p>I joined the six-month ambassador program to work with developers interested in securing AI agents.</p></details>
+          <details><summary><span><b>Stellar Development Foundation</b>Ambassador</span><span>Apr 2025 – Jan 2026</span></summary><p>I created educational content to introduce developers to Stellar and the basics of blockchain.</p></details>
+          <details><summary><span><b>CodeKrafters</b>Web3 Lead</span><span>Dec 2024 – Aug 2025</span></summary><p>I led Web3 workshops and helped student developers work through their first blockchain integrations at hackathons.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="shell section events" id="events" aria-labelledby="event-title">
+      <div class="section-head">
+        <h2 id="event-title">Community<span>.</span></h2>
+      </div>
+      <div class="floor">
+        <div class="floor-bio">
+          <h3>99th Floor</h3>
+          <p class="when">Social Media Manager &amp; Core Member</p>
+          <p>I run our X account and work with partners to get the word out about Web3 events across India. My job is to help a developer scrolling past a post figure out what they could build, who they’d meet and how to get involved.</p>
+          <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#twitter"/></svg>@99thFloorIN</a>
+        </div>
+        <div class="partnerships">
+          <h3>Partnership announcements</h3>
+          <a href="https://x.com/99thFloorIN/status/2107865293171360032" target="_blank" rel="noopener">
+            <span><b>India Blockchain Week</b>Community partner · Mumbai</span><span>View post<svg aria-label="on X"><use href="#twitter"/></svg></span>
+          </a>
+          <a href="https://x.com/99thFloorIN/status/2113984857663775007" target="_blank" rel="noopener">
+            <span><b>Monad Blitz Mumbai</b>Devcon edition · Build day</span><span>View post<svg aria-label="on X"><use href="#twitter"/></svg></span>
+          </a>
+          <a href="https://x.com/99thFloorIN/status/2116592757313802287" target="_blank" rel="noopener">
+            <span><b>Polkadot Assemble</b>Community partner · Mumbai</span><span>View post<svg aria-label="on X"><use href="#twitter"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="highlights">
+        <article>
+          <p class="when">99th Floor · Chennai</p>
+          <h3>Crypto for India</h3>
+          <p>Closer to home, our team shared Bitget Wallet’s Chennai meetup with developers, traders and people taking their first steps in Web3.</p>
+          <a href="https://luma.com/8kyxyrdn" target="_blank" rel="noopener">Event details</a>
+        </article>
+        <article>
+          <p class="when">BizThon · IIT Delhi</p>
+          <h3>Sonic Wave</h3>
+          <p>After our team’s selection for BizThon, we showcased a creator subscription prototype built with the Yellow SDK at the Yellow Network Hackathon.</p>
+        </article>
+        <article>
+          <p class="when">SRM Ramapuram · Chennai</p>
+          <h3>CyberCarnival 2026</h3>
+          <p>I contributed to SRM’s national cybersecurity symposium as part of the core team at the Ramapuram campus.</p>
+        </article>
+      </div>
+    </section>
+    <section class="shell section about" id="about" aria-labelledby="about-title">
+      <div class="about-content">
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p>I’m Mayank, a third-year computer science student at SRM IST in Chennai. I’m specializing in cybersecurity and graduating in 2028.</p>
+        <p>I got into Web3 out of curiosity. I stayed for the people I met at workshops, build days and hackathons. That’s how I found my way to the core team at 99th Floor.</p>
+        <p>I’m especially interested in the decisions we hand over to software. In SentinelAI, that meant writing spending rules for an agent. In ShadowSig, it meant protecting the privacy of the people who approve a payment.</p>
+        <div class="location"><svg><use href="#pin"/></svg>Chennai, India <span id="clock"></span></div>
+      </div>
+      <figure class="island">
+        <canvas id="cat" width="520" height="390" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-label="Rotate the 3D tabby scene" aria-describedby="rotate-note">An orange tabby and a laptop on a little forest island.</canvas>
+        <figcaption id="rotate-note"><svg><use href="#turn"/></svg><span>Drag to rotate</span><button id="reset" hidden>Reset</button></figcaption>
+      </figure>
+      <div class="toolkit">
+        <blockquote class="motto">
+          <svg viewBox="0 0 26 16" aria-hidden="true"><path d="M6 0h5v3H7v2H5v3h6v8H0V6h2V3h2V1h2zm14 0h5v3h-4v2h-2v3h6v8H14V6h2V3h2V1h2z"/></svg>
+          <p>Before I give an AI agent a wallet, I build a way to <em>stop it.</em></p>
+        </blockquote>
+        <div class="awards">
+          <h3>Awards &amp; certifications</h3>
+          <dl>
+            <div><dt>Cross Bar Hackathon</dt><dd>$100 prize</dd></div>
+            <div><dt>Google</dt><dd>Google AI Essentials</dd></div>
+            <div><dt>Google Cloud</dt><dd>Prompt Design in Agent Platform</dd></div>
+            <div><dt>Cisco</dt><dd>Introduction to Cybersecurity</dd></div>
+            <div><dt>EC-Council</dt><dd>Network Defense</dd></div>
+            <div><dt>Scaler</dt><dd>JavaScript</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="shell">
+        <svg class="spark"><use href="#spark"/></svg>
+        <h2 id="contact-heading">Let’s talk<span>.</span></h2>
+        <p>I’m open to internships, hackathon teams and developer community partnerships.</p>
+        <div class="email-line"><a href="mailto:mayanksen.cybsec@gmail.com">mayanksen.cybsec@gmail.com</a>
+          <button id="copy" aria-label="Copy email address"><svg><use href="#copy-icon"/></svg></button><span role="status" class="copy-state"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <a href="#home" class="brand">Mayank<span>.</span></a>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener">X</a></div>
+  </footer>
+  <dialog id="project-dialog" aria-labelledby="project-name">
+    <button id="close-dialog" aria-label="Close project" autofocus>×</button>
+    <div class="art" id="project-art"><img src="assets/stories.webp" alt="" width="1254" height="1254" loading="lazy"></div>
+    <div class="detail">
+      <p class="date"></p><h2 id="project-name"></h2>
+      <p class="story"></p><p class="solution"></p>
+      <div class="actions">
+        <a class="button primary" id="demo-link" target="_blank" rel="noopener">Live demo</a>
+        <a class="button secondary" id="ask-link"><svg><use href="#mail"/></svg>Ask about it</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
