@@ -35,7 +35,11 @@
   function light(layer,x,y,d,s,delay){
     const point = document.createElement('i');
     if(layer==='.sky') point.className='sparkle';
-    point.style.cssText='left:'+x+'%;top:'+y+'%;--dim:'+d+'px;--speed:'+s+'s;--delay:-'+delay+'s';
+    point.style.left=x+'%';
+    point.style.top=y+'%';
+    point.style.setProperty('--dim',d+'px');
+    point.style.setProperty('--speed',s+'s');
+    point.style.setProperty('--delay',-delay+'s');
     $(layer).append(point);
   }
   [[5,19,9],[23,21,6],[32,12,9],[39,16,6],[51,8,8],[60,20,11],[14,13,5],[52,24,6],[96,18,9],[43,14,4],[2,37,6],[69,13,6]].forEach(([x,y,d],n)=>light('.sky',x,y,d,2.1+n%4,n*1.79));
@@ -46,7 +50,10 @@
     for(let n=0;n<3;n++){
       const heart = document.createElement('img');
       heart.alt='';heart.src='assets/heart.svg';heart.className='love';
-      heart.style.cssText='left:'+(11+n*10)+'%;top:'+(n===1?-5:6)+'%;--dx:'+((n-1)*24)+'px;animation-delay:'+(n*.1)+'s';
+      heart.style.left=(11+n*10)+'%';
+      heart.style.top=(n===1?-5:6)+'%';
+      heart.style.setProperty('--dx',(n-1)*24+'px');
+      heart.style.animationDelay=(n*.1)+'s';
       pet.append(heart);setTimeout(()=>heart.remove(),1750);
     }
     if(soundOn && ctx) [659.26,783.99,987.77].forEach((hz,i)=>note(hz,ctx.currentTime+.08*i,.4,.045));
@@ -88,22 +95,97 @@
       demo:'https://hospital-management-mayanksen09-r-mayank-sens-projects.vercel.app'
     }
   };
-  const modal=$('#project-dialog');
-  for(const card of all('.project')){
-    $('.open',card).addEventListener('click',()=>{
-      const project=projects[card.dataset.id];
-      $('#project-name').textContent=$('h3',card).textContent;
-      $('#project-art').className=$('.art',card).className;
-      $('#project-art img').src=$('.art img',card).src;
-      for(const field of ['date','story','solution']) $('.'+field,modal).textContent=project[field];
-      $('#ask-link').href='mailto:mayanksen.cybsec@gmail.com?subject='+encodeURIComponent('Question about '+$('#project-name').textContent);
-      const demo=$('#demo-link');
-      demo.hidden=!project.demo;
-      if(project.demo)demo.href=project.demo;
-      else demo.removeAttribute('href');
-      modal.showModal();modal.scrollTop=0;
-    });
+  // Project details are shared by the cards and the gallery. No user input,
+  // API keys or wallet connection are needed for the two sandbox examples.
+  const modal=$('#project-dialog'), gallery=$('#gallery');
+  const items=all('#projects [data-id]');
+  const data=items.map(item=>{
+    const id=item.dataset.id, primary=item.classList.contains('project');
+    const title=$(primary?'h3':'b',item).textContent;
+    const brief=primary?$('p',item).textContent:$('summary span',item).lastChild.textContent+'.';
+    const stack=primary?[...item.querySelectorAll('li')].map(li=>li.textContent):$('summary span+span',item).textContent.split(' · ');
+    const project=primary?projects[id]:{date:'Side project · '+stack.join(' · '),story:$('p',item).textContent,solution:$('p+p',item).textContent};
+    return {id,title,brief,stack,...project};
+  });
+  function setDemo(a,project){
+    a.hidden=!project.demo;
+    if(project.demo)a.href=project.demo;
+    else a.removeAttribute('href');
   }
+  function trial(id){
+    const box=$('#sandbox'), controls=$('#trials'), outcome=$('#outcome');
+    const firewall=id==='sentinel';
+    controls.replaceChildren();
+    box.hidden=!firewall&&id!=='shadow';
+    if(box.hidden)return;
+    $('#try-title').textContent=firewall?'Test a spending rule':'Try a private vote';
+    $('#scenario').textContent=firewall?'Simulation only. The agent can spend up to 2 SOL per trade. Three failed trades in a row freeze it.':'Simulation only. Pick any three of five signers. The public result reveals only whether the group met the threshold.';
+    function option(label,run){
+      const btn=document.createElement('button');
+      btn.type='button';btn.textContent=label;
+      btn.addEventListener('click',()=>run(btn));
+      controls.append(btn);return btn;
+    }
+    if(firewall){
+      let failures=0;
+      const send=amount=>{
+        if(amount===0){
+          failures=0;outcome.textContent='Agent ready. Choose a sample trade.';
+        }else if(amount<=2){
+          failures=0;outcome.textContent='Allowed. The trade fits the limit. The failure count resets.';
+        }else{
+          failures++;
+          outcome.textContent=failures===3?'Agent frozen after three blocked trades. Reset to try again.':
+            'Blocked. The trade exceeds the limit. '+(3-failures)+' more '+(failures===1?'failures':'failure')+' until freeze.';
+        }
+        for(const button of trades)button.disabled=failures===3;
+      };
+      const trades=[1,5].map(value=>option('Trade '+value+' SOL',()=>send(value)));
+      option('Reset',()=>send(0));send(0);
+    }else{
+      const votes=new Set();
+      const report=()=>outcome.textContent=votes.size>=3?'Public result — approved. Signers remain private.':'Public result — waiting for approval.';
+      for(const letter of 'ABCDE'){
+        option(letter,b=>{
+          if(votes.has(letter))votes.delete(letter);else votes.add(letter);
+          b.setAttribute('aria-pressed',String(votes.has(letter)));report();
+        }).setAttribute('aria-pressed','false');
+      }
+      report();
+    }
+  }
+  function details(index){
+    const card=items[index],project=data[index];
+    $('#project-name').textContent=project.title;
+    const art=$('.art',card), banner=$('#project-art');
+    banner.hidden=!art;
+    if(art){
+      banner.className=art.className;
+      $('img',banner).src=$('img',art).src;
+    }
+    for(const field of ['date','story','solution']) $('.'+field,modal).textContent=project[field];
+    $('#ask-link').href='mailto:mayanksen.cybsec@gmail.com?subject='+encodeURIComponent('Question about '+project.title);
+    setDemo($('#demo-link'),project);
+    trial(project.id);
+    modal.showModal();modal.scrollTop=0;
+  }
+  items.forEach((card,i)=>$('.open',card)?.addEventListener('click',()=>details(i)));
+  // The controller reads only our own fixed project index.
+  gallery.addEventListener('select-world',()=>{
+    const index=Number(gallery.dataset.index), p=data[index];
+    if(!p)return;
+    $('#world-name').textContent=p.title;
+    $('.gal-about').textContent=p.brief;
+    $('#world-stack').replaceChildren(...p.stack.map(label=>{
+      const li=document.createElement('li');li.textContent=label;return li;
+    }));
+    setDemo($('#world-demo'),p);
+  });
+  $('#inspect').addEventListener('click',()=>{
+    const index=Number(gallery.dataset.index);
+    if(data[index])details(index);
+  });
+
   $('#close-dialog').addEventListener('click',()=>modal.close());
   modal.addEventListener('click',e=>{
     if(e.target!==modal)return;
@@ -121,7 +203,7 @@
     updateNav();
   }));
   for(const link of all('a[href="#projects"]')){
-    link.addEventListener('click',()=>$('.categories [data-choice="all"]').click());
+    if(link.id!=='enter')link.addEventListener('click',()=>$('.categories [data-choice="all"]').click());
   }
   const tabs=all('.filters button');
   tabs.forEach(tab=>tab.addEventListener('click',()=>{

@@ -1,2 +1,4 @@
 Mayank-Sen-Portfolio.zip
 .vercel
+__pycache__/
+*.pyc

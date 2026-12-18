@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; script-src-attr 'none'; style-src-attr 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090f25">
   <title>R Mayank Sen — Developer in Chennai</title>
@@ -9,13 +12,22 @@
   <link rel="icon" href="assets/mayank.svg">
   <link rel="preload" as="font" type="font/woff" crossorigin href="assets/lakeside.woff">
   <link rel="preload" as="image" href="assets/lake.webp">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
-  <script defer src="island.js"></script>
+  <link rel="stylesheet" href="style.css" integrity="sha384-ecvINTQVBDj595UNCz25r/tWkNyrkRJpKOU4hth8mvalRKRyq5NA/HBsrJREN11U">
+  <script defer src="site.js" integrity="sha384-RRA6zKg02BujeOqFjMeePX35+4vwqu+ofNc7L9ZpXOwrxU4edIWa+pOhdYE45Flu"></script>
+  <script defer src="voxel.js" integrity="sha384-+0jYwqzFxs37o4rOZirt6fH+iCNiYULP4JM+8J6GhwzqogaghVBfasRV8LiJIlmb"></script>
+  <script defer src="island.js" integrity="sha384-nIICN4hSwxh1sFvEbm4/v4zEZ5CX2T1AHaxgvFkscYd2ppmtwTZBBPtutChvJoHk"></script>
+  <link rel="stylesheet" href="gallery.css" integrity="sha384-bRwirEZkoK2xsx/f7AycKhVIDfd0T4WAOrixapycsyPP1UjLu9wwDr64RsARN0eq">
+  <script defer src="worlds.js" integrity="sha384-HRYbvTRt+lXm2pRMxHYe0xyPtZfpku7fec6Zrmtv0VMXUZvqjMzBbU5451ODoWW8"></script>
+  <script defer src="leaves.js" integrity="sha384-GJPTENfvvB25l0qMDDNt64fLpxfniLA6HX2yLuxTj9PBli4EkEwitEhWgsAnwPE3"></script>
+  <link rel="stylesheet" href="connect.css" integrity="sha384-tA/tzs2S2+UgCrPtX7voOa6i3tHqdbZ4yCsBs/v2IwNrZbxjlML9A9VULP3oEvcW">
+  <script defer src="connect.js" integrity="sha384-9/tJGKK05DKhmb60eNc6RKyuEpzbum/R0mjKy5FpXPhRcdYFz2MLyoDSkXVE0SGy"></script>
+  <script defer src="rows.js" integrity="sha384-wy/p3WUsLO7pPZCUN92WN57JlIIxULoS526ZbJnyDSmXkCAtC00SXI97HVET4Dmz"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="qr-icon" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h8v8H2zm2 2v4h4V4zm10-2h8v8h-8zm2 2v4h4V4zM2 14h8v8H2zm2 2v4h4v-4zm9-4h3v3h-3zm5 0h4v3h-4zm-5 5h3v5h-3zm5 0h2v2h2v3h-4z"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" fill="none" d="M12 1.5 22 7v10L12 22.5 2 17V7zM2 7l10 5.5L22 7M12 12.5v10"/></symbol>
     <symbol id="folder" viewBox="0 0 24 24"><path d="M2 4h8v2h2v2h10v12H2V4zm2 2v4h6V8H8V6zm0 6v6h16v-6H4zm8-2h8-8z" fill-rule="evenodd"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2h11v2h2v2h2v2h2v14H4V2zm2 2v16h13V10h-6V4H6zm9 2v2h2V6h-2zM8 12h9v2H8zm0 4h7v2H8z"/></symbol>
     <symbol id="chat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16v2h2v12h-2v2h-9v2H9v2H5v-4H4v-2H2V5h2V3zm0 2v12h3v3h1v-2h2v-1h10V5H4zm2 5h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2z"/></symbol>
@@ -39,7 +51,7 @@
         <a href="#about">About</a>
       </nav>
       <div class="nav-end">
-        <a class="talk" href="#contact"><svg><use href="#chat"/></svg>Let’s talk</a>
+        <a class="talk connect-trigger" href="#contact" aria-haspopup="dialog" aria-controls="connect"><svg><use href="#chat"/></svg>Let’s talk</a>
         <button type="button" id="menu" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -51,6 +63,8 @@
         <img class="wallpaper" src="assets/lake.webp" fetchpriority="high" alt="An orange tabby asleep beside a laptop on a lakeside deck at sunset." width="1672" height="941">
         <div class="shine" aria-hidden="true"></div>
         <div class="flies" aria-hidden="true"></div>
+        <canvas aria-hidden="true" id="leaves"></canvas>
+        <button hidden class="laptop" aria-haspopup="dialog" aria-label="Explore projects on the laptop"><span>Open 3D gallery</span></button>
         <button class="pet" type="button" aria-label="Pet the sleeping tabby"></button>
       </div>
       <div class="shell intro">
@@ -58,17 +72,17 @@
         <h1 id="name">R Mayank Sen<span>.</span></h1>
         <p class="intro-copy">Full-stack developer and cybersecurity student building with <strong>AI</strong> and <strong>Web3</strong>.</p>
         <div class="actions">
-          <a href="#projects" class="button primary"><svg><use href="#folder"/></svg>View projects</a>
-          <a href="assets/R-Mayank-Sen-Resume.pdf" class="button secondary" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Resume</a>
+          <a href="#contact" class="button primary connect-trigger" aria-haspopup="dialog" aria-controls="connect"><svg aria-hidden="true"><use href="#chat"/></svg><span>Let’s talk</span></a>
+          <a href="assets/R-Mayank-Sen-Resume.pdf" class="button secondary" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>Resume</a>
         </div>
       </div>
       <div class="shell dock">
         <div class="socials">
-          <a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
-          <a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener" aria-label="X"><svg><use href="#twitter"/></svg></a>
+          <a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+          <a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener noreferrer" aria-label="X"><svg><use href="#twitter"/></svg></a>
           <a href="mailto:mayanksen.cybsec@gmail.com" aria-label="Email Mayank"><svg><use href="#mail"/></svg></a>
         </div>
-        <div class="scroll" aria-hidden="true"><i></i><i></i></div>
+        <a class="scroll" href="#projects" aria-label="Scroll to projects"><i></i><i></i></a>
         <button class="sound" type="button" aria-pressed="false" aria-label="Ambient music"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
       </div>
     </section>
@@ -76,6 +90,11 @@
     <section class="shell section projects" id="projects" aria-labelledby="project-title">
       <div class="section-head">
         <h2 id="project-title">Selected projects<span>.</span></h2>
+        <div class="project-controls photo-controls">
+          <button type="button" id="project-prev" aria-label="Previous projects">‹</button>
+          <button type="button" id="project-next" aria-label="Next projects">›</button>
+        </div>
+        <button id="gallery-link" hidden aria-haspopup="dialog" class="text-link"><svg><use href="#cube"/></svg>3D gallery</button>
       </div>
       <div class="categories" role="group" aria-label="Filter projects">
         <button data-choice="all" aria-pressed="true">All projects</button>
@@ -143,12 +162,12 @@
       </div>
       <div class="experiments">
         <h3>Side projects</h3>
-        <details data-topics="web3 app">
+        <details data-id="bitcoin" data-topics="web3 app">
           <summary><span><b>Bitcoin War</b>A live 3D view of the Bitcoin market</span><span>Three.js · WebSockets</span></summary>
           <p>I wanted to see how a big order moves the market without watching a price chart. The app turns trades into a battle between bulls and bears. Larger trades trigger bigger effects, and you can switch camera angles to see the order book from above.</p>
           <p>It uses exchange data over WebSockets and includes a simulated feed so the scene still works offline.</p>
         </details>
-        <details data-topics="ai web3 security">
+        <details data-id="nexora" data-topics="ai web3 security">
           <summary><span><b>NEXORA</b>A Solana trading agent with spending limits</span><span>Rust · Solana</span></summary>
           <p>In this devnet experiment, an AI model proposes trades and a separate Rust program decides whether they fit the rules. It checks the proposed size, price movement and age of the market data before a trade can proceed.</p>
           <p>The wallet delegates trading permission while keeping withdrawals under the owner’s control.</p>
@@ -207,7 +226,7 @@
         <div id="work">
           <details open><summary><span><b>Google</b>Google Student Ambassador</span><span>Nov 2026 – Present</span></summary><p>I run workshops at SRM IST and create content that helps students use Google Cloud in their own projects.</p></details>
           <details><summary><span><b>SpazorLabs</b>Growth Intern</span><span>Mar 2026 – Present</span></summary><p>I run growth experiments for AI products and look at how people respond to campaigns to decide what to try next.</p></details>
-          <details><summary><span><b>99th Floor</b>Social Media Manager &amp; Core Member</span><span>May 2025 – Present</span></summary><p>I manage <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener">@99thFloorIN</a> on X. As part of the core team, I cover events, coordinate announcements with partners and help host workshops, build days and hackathons.</p></details>
+          <details><summary><span><b>99th Floor</b>Social Media Manager &amp; Core Member</span><span>May 2025 – Present</span></summary><p>I manage <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener noreferrer">@99thFloorIN</a> on X. As part of the core team, I cover events, coordinate announcements with partners and help host workshops, build days and hackathons.</p></details>
           <details><summary><span><b>LinksUs</b>Growth Intern, Founder’s Office</span><span>Jul 2025 – Mar 2026</span></summary><p>I worked with the founder’s office on market research, campaign experiments and understanding how users engaged with the product.</p></details>
           <details><summary><span><b>USDT Marketplace</b>Intern</span><span>Sep – Dec 2025</span></summary><p>I helped new users understand the marketplace through community conversations and educational social posts.</p></details>
         </div>
@@ -221,23 +240,69 @@
     <section class="shell section events" id="events" aria-labelledby="event-title">
       <div class="section-head">
         <h2 id="event-title">Community<span>.</span></h2>
+        <div class="photo-controls">
+          <button type="button" id="photo-prev" aria-label="Previous photos" aria-controls="roll">‹</button>
+          <button type="button" id="photo-next" aria-label="Next photos" aria-controls="roll">›</button>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <div id="roll" role="region" aria-label="Community photos. Open a photo to read its original post on X.">
+          <div class="strip">
+            <a class="moment moment-stellar" href="https://x.com/r_mayank_sen/status/1970495360218099918" rel="noopener noreferrer" target="_blank" aria-label="Stellar Vibe Check on X, opens in a new tab">
+              <img src="assets/community/stellar.jpg" width="1200" height="900" alt="Group selfie at the Stellar community meetup" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Stellar Vibe Check</b></span>
+            </a>
+            <a class="moment moment-yellow" href="https://x.com/r_mayank_sen/status/1970815246312022301" rel="noopener noreferrer" target="_blank" aria-label="Yellow Hackathon · IIT Delhi on X, opens in a new tab">
+              <img src="assets/community/yellow.jpg" width="1200" height="900" alt="A team sharing their laptop with a mentor at IIT Delhi" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Yellow Hackathon · IIT Delhi</b></span>
+            </a>
+            <a class="moment moment-ibw" href="https://x.com/99thFloorIN/status/2003736435556585829" rel="noopener noreferrer" target="_blank" aria-label="India Blockchain Week on X, opens in a new tab">
+              <img src="assets/community/ibw.jpg" width="735" height="735" alt="Two speakers in conversation at the 99th Floor meetup at IBW 2025" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>India Blockchain Week</b></span>
+            </a>
+            <a class="moment moment-buildstation" href="https://x.com/r_mayank_sen/status/2049412580419174520" rel="noopener noreferrer" target="_blank" aria-label="BuildStation · Chennai on X, opens in a new tab">
+              <img src="assets/community/buildstation.jpg" width="1200" height="675" alt="The Chennai BuildStation team outside the venue" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>BuildStation · Chennai</b></span>
+            </a>
+            <a class="moment moment-nexa" href="https://x.com/99thFloorIN/status/1983202373813318088" rel="noopener noreferrer" target="_blank" aria-label="Nexa at SRM Ramapuram on X, opens in a new tab">
+              <img src="assets/community/nexa.jpg" width="1200" height="900" alt="Students attending the campus blockchain workshop" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Nexa at SRM Ramapuram</b></span>
+            </a>
+            <a class="moment moment-cloud" href="https://x.com/r_mayank_sen/status/2094008442881245617" rel="noopener noreferrer" target="_blank" aria-label="Google Cloud Horizon on X, opens in a new tab">
+              <img src="assets/community/cloud.jpg" width="1080" height="486" alt="Catching up with an old school friend at Google Cloud Horizon" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Google Cloud Horizon</b></span>
+            </a>
+            <a class="moment moment-odisha" href="https://x.com/99thFloorIN/status/2039974750517330093" rel="noopener noreferrer" target="_blank" aria-label="Nexa India Tour · Odisha on X, opens in a new tab">
+              <img src="assets/community/odisha.jpg" width="1200" height="900" alt="The crowd at the Nexa Otoplo workshop at Centurion University" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Nexa India Tour · Odisha</b></span>
+            </a>
+            <a class="moment moment-avalanche" href="https://x.com/r_mayank_sen/status/1959482448687071550" rel="noopener noreferrer" target="_blank" aria-label="Avalanche Hackathon on X, opens in a new tab">
+              <img src="assets/community/avalanche.jpg" width="1200" height="900" alt="A team selfie at the Avalanche hackathon in Chennai" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Avalanche Hackathon</b></span>
+            </a>
+            <a class="moment moment-crypto" href="https://x.com/99thFloorIN/status/2046823736284954947" rel="noopener noreferrer" target="_blank" aria-label="Crypto for India · Chennai on X, opens in a new tab">
+              <img src="assets/community/crypto.jpg" width="1200" height="900" alt="Developers gathered around a table at the Bitget Wallet meetup" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>Crypto for India · Chennai</b></span>
+            </a>
+          </div>
+        </div>
       </div>
       <div class="floor">
         <div class="floor-bio">
           <h3>99th Floor</h3>
           <p class="when">Social Media Manager &amp; Core Member</p>
-          <p>I run our X account and work with partners to get the word out about Web3 events across India. My job is to help a developer scrolling past a post figure out what they could build, who they’d meet and how to get involved.</p>
-          <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#twitter"/></svg>@99thFloorIN</a>
+          <p>I run the 99th Floor X account. I work with event organizers across India to show developers what they can build, who they’ll meet and how to join.</p>
+          <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#twitter"/></svg>@99thFloorIN</a>
         </div>
         <div class="partnerships">
           <h3>Partnership announcements</h3>
-          <a href="https://x.com/99thFloorIN/status/2107865293171360032" target="_blank" rel="noopener">
+          <a href="https://x.com/99thFloorIN/status/2107865293171360032" target="_blank" rel="noopener noreferrer">
             <span><b>India Blockchain Week</b>Community partner · Mumbai</span><span>View post<svg aria-label="on X"><use href="#twitter"/></svg></span>
           </a>
-          <a href="https://x.com/99thFloorIN/status/2113984857663775007" target="_blank" rel="noopener">
+          <a href="https://x.com/99thFloorIN/status/2113984857663775007" target="_blank" rel="noopener noreferrer">
             <span><b>Monad Blitz Mumbai</b>Devcon edition · Build day</span><span>View post<svg aria-label="on X"><use href="#twitter"/></svg></span>
           </a>
-          <a href="https://x.com/99thFloorIN/status/2116592757313802287" target="_blank" rel="noopener">
+          <a href="https://x.com/99thFloorIN/status/2116592757313802287" target="_blank" rel="noopener noreferrer">
             <span><b>Polkadot Assemble</b>Community partner · Mumbai</span><span>View post<svg aria-label="on X"><use href="#twitter"/></svg></span>
           </a>
         </div>
@@ -247,7 +312,7 @@
           <p class="when">99th Floor · Chennai</p>
           <h3>Crypto for India</h3>
           <p>Closer to home, our team shared Bitget Wallet’s Chennai meetup with developers, traders and people taking their first steps in Web3.</p>
-          <a href="https://luma.com/8kyxyrdn" target="_blank" rel="noopener">Event details</a>
+          <a href="https://luma.com/8kyxyrdn" target="_blank" rel="noopener noreferrer">Event details</a>
         </article>
         <article>
           <p class="when">BizThon · IIT Delhi</p>
@@ -292,28 +357,132 @@
       </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-heading">
-      <div class="shell">
-        <svg class="spark"><use href="#spark"/></svg>
-        <h2 id="contact-heading">Let’s talk<span>.</span></h2>
-        <p>I’m open to internships, hackathon teams and developer community partnerships.</p>
-        <div class="email-line"><a href="mailto:mayanksen.cybsec@gmail.com">mayanksen.cybsec@gmail.com</a>
-          <button id="copy" aria-label="Copy email address"><svg><use href="#copy-icon"/></svg></button><span role="status" class="copy-state"></span>
+      <div class="shell contact-layout">
+        <div class="contact-intro">
+          <h2 id="contact-heading">Let’s talk<span>.</span></h2>
+          <p>Building something in AI, Web3 or cybersecurity? I’m open to internships, hackathon teams and developer collaborations.</p>
+        </div>
+        <div class="contact-directory">
+          <a href="mailto:mayanksen.cybsec@gmail.com"><small>Email</small><strong>mayanksen.cybsec@gmail.com</strong></a>
+          <a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small><strong>R Mayank Sen</strong></a>
+          <a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener noreferrer"><small>Twitter / X</small><strong>@r_mayank_sen</strong></a>
+          <a href="https://github.com/MayankSen09" target="_blank" rel="noopener noreferrer"><small>GitHub</small><strong>MayankSen09</strong></a>
+          <a href="https://linktr.ee/r_mayank_sen" target="_blank" rel="noopener noreferrer"><small>Linktree</small><strong>r_mayank_sen</strong></a>
+          <button type="button" hidden class="connect-trigger scan-toggle" id="show-contact" aria-haspopup="dialog" aria-controls="connect"><svg aria-hidden="true"><use href="#qr-icon"/></svg>Scan QR</button>
         </div>
       </div>
     </section>
   </main>
   <footer class="shell">
     <a href="#home" class="brand">Mayank<span>.</span></a>
-    <div class="footer-links"><a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener">X</a></div>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/r-mayank-sen/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/r_mayank_sen" target="_blank" rel="noopener noreferrer">X</a></div>
   </footer>
+  <dialog id="connect" aria-labelledby="connect-title">
+    <div class="contact-sheet">
+      <button type="button" id="close-contact" aria-label="Close contact links" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m4 4 12 12M4 16 16 4"/></svg>
+      </button>
+      <div class="connect-top">
+        <div>
+          <h2 id="connect-title">Let’s talk<span>.</span></h2>
+          <p>R Mayank Sen <span>·</span> Chennai, India</p>
+        </div>
+      </div>
+      <div class="connect-body">
+        <div class="connect-links">
+          <a class="connect-row" href="https://www.linkedin.com/in/r-mayank-sen/" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true"><use href="#linkedin"/></svg>
+            <span><b>LinkedIn</b><small>R Mayank Sen</small></span>
+          </a>
+          <a class="connect-row" href="https://x.com/r_mayank_sen" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true"><use href="#twitter"/></svg>
+            <span><b>X / Twitter</b><small>@r_mayank_sen</small></span>
+          </a>
+          <a class="connect-row" href="https://github.com/MayankSen09" rel="noopener noreferrer" target="_blank">
+            <span><b>GitHub</b><small>@MayankSen09</small></span>
+          </a>
+          <a class="connect-row" href="https://linktr.ee/r_mayank_sen" rel="noopener noreferrer" target="_blank">
+            <span><b>Linktree</b><small>r_mayank_sen</small></span>
+          </a>
+          <div class="mail-group">
+            <a class="connect-row" href="mailto:mayanksen.cybsec@gmail.com">
+              <svg aria-hidden="true"><use href="#mail"/></svg>
+              <span><b>Email</b><small id="contact-address">mayanksen.cybsec@gmail.com</small></span>
+            </a>
+            <button id="contact-copy" type="button" aria-label="Copy Mayank’s email" title="Copy email"><svg aria-hidden="true"><use href="#copy-icon"/></svg></button>
+            <span id="copied" role="status"></span>
+          </div>
+        </div>
+        <div id="scan-view" class="code-block" hidden>
+          <h3>Scan to connect</h3>
+          <p>Save my email and social profiles.</p>
+          <img src="assets/Mayank-Sen-Contact-QR.png" width="828" height="828" alt="QR code with Mayank’s email, LinkedIn, X and GitHub">
+        </div>
+        <button type="button" class="scan-toggle" id="toggle-code" aria-controls="scan-view" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#qr-icon"/></svg><span>Scan QR</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="gal-layout">
+      <canvas id="panorama" aria-hidden="true"></canvas>
+      <div class="gal-top">
+        <h2 id="gallery-title"><svg aria-hidden="true"><use href="#cube"/></svg>Project gallery</h2>
+        <div class="gal-actions">
+          <button id="motion" aria-label="Pause animation" title="Pause animation">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/></svg>
+          </button>
+          <button id="exit" autofocus aria-label="Close 3D gallery">Close <span aria-hidden="true">×</span></button>
+        </div>
+      </div>
+      <div class="gal-stage">
+        <div class="gal-text">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="gal-type"></p>
+            <h3 id="world-name"></h3>
+            <p class="gal-about"></p>
+          </div>
+          <ul class="tags" id="world-stack"></ul>
+          <div class="actions">
+            <button class="button primary" id="inspect" aria-haspopup="dialog">View project</button>
+            <a class="button secondary" id="world-demo" rel="noopener noreferrer" target="_blank" hidden>Live demo</a>
+          </div>
+        </div>
+        <div class="gal-display">
+          <canvas id="world" width="640" height="560" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-label="Rotate the island" aria-describedby="orbit-label keys"></canvas>
+          <div class="orbit">
+            <span id="orbit-label"><svg aria-hidden="true"><use href="#turn"/></svg>Drag to rotate</span>
+            <div class="orbit-tools">
+              <button id="minus" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+              <button id="home-view" type="button" aria-label="Reset view" title="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke-width="2" stroke="currentColor" d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .2 5"/></svg></button>
+              <button id="plus" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+            </div>
+          </div>
+          <p class="sr-only" id="keys">Arrow keys rotate and tilt the island. Use plus and minus to zoom, Home to reset and Page Up or Page Down to change project.</p>
+        </div>
+      </div>
+      <div class="gal-nav" role="group" aria-label="Choose a project">
+        <button class="step" id="prev" aria-label="Previous project"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10 2h4v3h-3v3H8v2h3v3h3v3h-4v-3H7v-3H4v-2h3V5h3z"/></svg></button>
+        <div id="thumbs"></div>
+        <button class="step" id="next" aria-label="Next project"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10 2h4v3h-3v3H8v2h3v3h3v3h-4v-3H7v-3H4v-2h3V5h3z"/></svg></button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="project-dialog" aria-labelledby="project-name">
     <button id="close-dialog" aria-label="Close project" autofocus>×</button>
     <div class="art" id="project-art"><img src="assets/stories.webp" alt="" width="1254" height="1254" loading="lazy"></div>
     <div class="detail">
       <p class="date"></p><h2 id="project-name"></h2>
       <p class="story"></p><p class="solution"></p>
+      <section id="sandbox" hidden aria-labelledby="try-title">
+        <h3 id="try-title"></h3>
+        <p id="scenario"></p>
+        <div id="trials"></div>
+        <p role="status" id="outcome"></p>
+      </section>
       <div class="actions">
-        <a class="button primary" id="demo-link" target="_blank" rel="noopener">Live demo</a>
+        <a class="button primary" id="demo-link" target="_blank" rel="noopener noreferrer">Live demo</a>
         <a class="button secondary" id="ask-link"><svg><use href="#mail"/></svg>Ask about it</a>
       </div>
     </div>

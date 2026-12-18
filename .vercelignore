@@ -1,2 +1,6 @@
 Mayank-Sen-Portfolio.zip
 README.md
+_headers
+dist/_headers
+*.py
+__pycache__

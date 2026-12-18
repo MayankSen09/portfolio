@@ -2,11 +2,8 @@
    camera and drawn into a pixel depth buffer. No GPU or remote scripts required. */
 (()=>{
   const canvas=document.getElementById('cat'), reset=document.getElementById('reset');
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  const w=canvas.width,h=canvas.height;
-  const frame=ctx.createImageData(w,h),pixels=new Uint32Array(frame.data.buffer);
-  const depth=new Float32Array(w*h);
+  const paint=voxelRenderer(canvas);
+  if(!paint)return;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   const blocks=new Map(),faces=[],eyes=[],heart=[];
   const at=(x,y,z)=>x+64*(z+64*y);
@@ -165,37 +162,7 @@
   // For each face, invert its two projected axes and depth-test its pixels.
   let angle=-.36,initial=angle,tilt=.38,closing=false;
   function draw(t){
-    depth.fill(-1000);pixels.fill(0);
-    const co=Math.cos(angle),si=Math.sin(angle),s=Math.sin(tilt),c=Math.cos(tilt),size=8.1;
-    const X=[co*size,si*s*size,si*c],Y=[0,-c*size,s],Z=[-si*size,co*s*size,co*c];
-    const dir=[X[2],Y[2],Z[2]];
-    const pairs=[[Y,Z],[X,Z],[X,Y]].map(([a,b])=>{
-      const d=a[0]*b[1]-a[1]*b[0];
-      return [b[1]/d,-b[0]/d,-a[1]/d,a[0]/d,a[2],b[2],Math.min(0,a[0])+Math.min(0,b[0]),Math.max(0,a[0])+Math.max(0,b[0]),Math.min(0,a[1])+Math.min(0,b[1]),Math.max(0,a[1])+Math.max(0,b[1])];
-    });
-    function render(set,up){
-      for(const f of set){
-        const axis=f[3];
-        if(dir[axis]*f[4]<.000001)continue;
-        const x=f[0],y=f[1]+up,z=f[2];
-        const left=w*.5+x*X[0]+z*Z[0],top=241+x*X[1]+y*Y[1]+z*Z[1];
-        const D=x*X[2]+y*Y[2]+z*Z[2];
-        const [a,b,c,d,uZ,vZ,minX,maxX,minY,maxY]=pairs[axis];
-        const x0=Math.max(0,Math.ceil(left+minX-.001)),x1=Math.min(w-1,Math.floor(left+maxX+.001));
-        const y0=Math.max(0,Math.ceil(top+minY-.001)),y1=Math.min(h-1,Math.floor(top+maxY+.001));
-        for(let py=y0;py<=y1;py++){
-          let u=(x0-left)*a+(py-top)*b,v=(x0-left)*c+(py-top)*d;
-          let index=py*w+x0;
-          for(let px=x0;px<=x1;px++,index++,u+=a,v+=c){
-            if(u<-.0001||v<-.0001||u>1.0001||v>1.0001)continue;
-            const distance=D+u*uZ+v*vZ;
-            if(depth[index]<=distance){depth[index]=distance;pixels[index]=f[5]}
-          }
-        }
-      }
-    }
-    render(faces,0);render(heart,reduce.matches?0:.64*Math.sin(t*.0028));
-    ctx.putImageData(frame,0,0);
+    paint(angle,tilt,8.1,241,[[faces,0],[heart,reduce.matches?0:.64*Math.sin(t*.0028)]]);
   }
   let startX=null,origin,visible=false,raf=0,prev=-100,dirty=true;
   const originals=eyes.map(f=>f[5]);
