@@ -35,14 +35,3 @@ Path(__file__).with_name('_headers').write_bytes(("/*\n"
 
 # Copy host-compatible headers into the publish directory.
 (dist / '_headers').write_bytes(Path(__file__).with_name('_headers').read_bytes())
-
-# Refresh SRI hashes for the Journey subpage.
-journey = dist / 'journey'
-journey_page = journey / 'index.html'
-if journey_page.is_file():
-    jtext = journey_page.read_text(encoding='utf-8')
-    for filename in ('styles.css', 'app.js'):
-        jhash = 'sha384-' + base64.b64encode(hashlib.sha384((journey / filename).read_bytes()).digest()).decode('ascii')
-        jtext, count = re.subn(r'((?:href|src)="' + re.escape(filename) + r'" integrity=")[^"]*(")', lambda m: m.group(1) + jhash + m.group(2), jtext)
-        assert count == 1, filename
-    journey_page.write_bytes(jtext.encode('utf-8'))

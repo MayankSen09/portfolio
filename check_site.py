@@ -9,10 +9,8 @@ html = (root / 'index.html').read_text(encoding='utf-8')
 ids, refs, projects, signed, destinations = set(), set(), set(), [], set()
 
 def local(path):
-    assert not Path(path).is_absolute() and '..' not in Path(path).parts
     target = root / path
-    if path.endswith('/'):
-        target = target / 'index.html'
+    assert not Path(path).is_absolute() and '..' not in Path(path).parts
     assert target.is_file(), path
     return target
 

@@ -40,10 +40,7 @@ class Handler(BaseHTTPRequestHandler):
             parts = raw.strip('/').split('/')
             if any(p.startswith('.') or '\\' in p or '\x00' in p for p in parts if p):
                 raise ValueError('invalid path')
-            rel = raw.lstrip('/') or 'index.html'
-            target = (ROOT / rel).resolve()
-            if target.is_dir():
-                target = (target / 'index.html').resolve()
+            target = (ROOT / (raw.lstrip('/') or 'index.html')).resolve()
             target.relative_to(ROOT.resolve())
             if not target.is_file() or target.suffix.lower() not in TYPES:
                 raise ValueError('not a served file')

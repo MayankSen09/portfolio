@@ -3,7 +3,7 @@
   const $ = (s,within=document) => within.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const header = $('#header'),links = all('#main-nav a'),nav=$('#main-nav'), menu=$('#menu');
-  const sections=links.map(link=>link.hash?$(link.hash):null);
+  const sections=links.map(link=>$(link.hash));
   function toggleNav(show){
     nav.classList.toggle('show',show);
     menu.setAttribute('aria-expanded',String(show));
@@ -20,7 +20,7 @@
   let current = 0;
   function updateNav(){
     header.classList.toggle('solid',scrollY>35);
-    let i = sections.findLastIndex(section=>section&&section.getBoundingClientRect().top<innerHeight*.33);
+    let i = sections.findLastIndex(section=>section.getBoundingClientRect().top<innerHeight*.33);
     if(scrollY + innerHeight >= document.documentElement.scrollHeight - 4) i=-1;
     if (i!==current){
       links.forEach((link,index)=>index===i ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
