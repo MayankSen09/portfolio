@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#371a23"/><stop offset="1" stop-color="#8b2f26"/></linearGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#f5eedd" stroke-opacity=".09" stroke-width="2"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h1200v675H0z"/>
+<path fill="url(#grid)" d="M0 0h1200v675H0z"/>
+<g fill="none" stroke="#f5eedd" stroke-width="3" opacity=".5">
+<circle cx="990" cy="310" r="156"/><circle cx="990" cy="310" r="110"/>
+<path d="M834 310h312M990 154v312M880 200l220 220M880 420l220-220"/>
+</g>
+<g fill="#f5eedd" font-family="system-ui,sans-serif">
+<text x="72" y="120" font-size="24" letter-spacing="5">COMMUNITY</text>
+<text x="66" y="340" font-size="128" font-weight="800">HighOnAI</text>
+<text x="72" y="410" font-size="32">Builders and learning sessions</text>
+</g>
+<path d="M72 490h580" stroke="#f5eedd" stroke-width="3" opacity=".6"/>
+<text x="72" y="552" fill="#f5eedd" font-family="system-ui,sans-serif" font-size="26">View community post on X ↗</text>
+</svg>

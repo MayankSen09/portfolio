@@ -12,14 +12,14 @@
   <link rel="icon" href="assets/mayank.svg">
   <link rel="preload" as="font" type="font/woff" crossorigin href="assets/lakeside.woff">
   <link rel="preload" as="image" href="assets/lake.webp">
-  <link rel="stylesheet" href="style.css" integrity="sha384-ecvINTQVBDj595UNCz25r/tWkNyrkRJpKOU4hth8mvalRKRyq5NA/HBsrJREN11U">
-  <script defer src="site.js" integrity="sha384-o1OYWhoqjJb4y28HDKmkwWzGpIxNkYfIS3Ap4LY3iEMXYNuxg+lG+V0dPv0MAkMl"></script>
+  <link rel="stylesheet" href="style.css" integrity="sha384-Ul3noEG8OIHf64j9LRAnjpC7ayb4FY9/sakokPDYQ2u32OME/H15Y98ZMrWRhi2c">
+  <script defer src="site.js" integrity="sha384-eQTjXHCgMS/NVntvAHs+iLZPTydwUuQMaTmQElj0kvt5f/ohuHgji81OI/a5Sv8Z"></script>
   <script defer src="voxel.js" integrity="sha384-+0jYwqzFxs37o4rOZirt6fH+iCNiYULP4JM+8J6GhwzqogaghVBfasRV8LiJIlmb"></script>
-  <script defer src="island.js" integrity="sha384-nIICN4hSwxh1sFvEbm4/v4zEZ5CX2T1AHaxgvFkscYd2ppmtwTZBBPtutChvJoHk"></script>
+  <script defer src="island.js" integrity="sha384-/+ij6EpqANrX7blc0fK+6wM603tyILGiyIA9Pwh5VCC/MzIp7GjQmCVlx8MAOmHZ"></script>
   <link rel="stylesheet" href="gallery.css" integrity="sha384-zrRwnw+rtSMxBedd5MOlbxPaeInFnr4dugqMK48ikntJPQ+3bTe7ISBEEe9wjLJq">
   <script defer src="worlds.js" integrity="sha384-HRYbvTRt+lXm2pRMxHYe0xyPtZfpku7fec6Zrmtv0VMXUZvqjMzBbU5451ODoWW8"></script>
   <script defer src="leaves.js" integrity="sha384-J5h5Rgq9RcPX24OtKVks1y/kYpN+wJ6TG3jeXEppufNAnXVhbIQqst1HWKVTHF+6"></script>
-  <link rel="stylesheet" href="connect.css" integrity="sha384-tA/tzs2S2+UgCrPtX7voOa6i3tHqdbZ4yCsBs/v2IwNrZbxjlML9A9VULP3oEvcW">
+  <link rel="stylesheet" href="connect.css" integrity="sha384-yXz4hkjTTi6988VbFRN+TsDvAyLwYnS0ZOwAndop+kOS6sT/jS1yLiD6oCtC7sZM">
   <script defer src="connect.js" integrity="sha384-9/tJGKK05DKhmb60eNc6RKyuEpzbum/R0mjKy5FpXPhRcdYFz2MLyoDSkXVE0SGy"></script>
   <script defer src="rows.js" integrity="sha384-wy/p3WUsLO7pPZCUN92WN57JlIIxULoS526ZbJnyDSmXkCAtC00SXI97HVET4Dmz"></script>
 </head>
@@ -47,7 +47,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
-        <a href="#events">Community</a>
+        <a href="#events">Beyond Code</a>
         <a href="#about">About</a>
       </nav>
       <div class="nav-end">
@@ -60,13 +60,29 @@
     <section class="hero" id="home" aria-labelledby="name">
       <div class="sky" aria-hidden="true"></div>
       <div class="scene">
-        <img class="wallpaper" src="assets/lake.webp" fetchpriority="high" alt="An orange tabby asleep beside a laptop on a lakeside deck at sunset." width="1672" height="941">
+        <img class="wallpaper" src="assets/lake-scene.webp" fetchpriority="high" alt="An orange tabby asleep beside a laptop on a lakeside deck at sunset." width="1672" height="941">
+        <div class="scene-effects" aria-hidden="true">
+          <svg viewBox="0 0 1672 941" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="cat-breathe">
+              <image href="assets/cat-body.webp" x="1160" y="495" width="450" height="245"/>
+              <image class="cat-twitch" href="assets/cat-ear.webp" x="1160" y="495" width="450" height="245"/>
+              <image class="cat-tail" href="assets/cat-tail.webp" x="1160" y="495" width="450" height="245"/>
+            </g>
+            <g class="water-ripples" fill="none" stroke-linecap="round">
+              <path d="M1015 454h70m21 0h49m22 0h72M1060 476h43m19 0h77m22 0h54M1100 494h36m23 0h63" stroke="#ffb85b" stroke-width="2" opacity=".55"/>
+              <path d="M910 465h64m18 0h39m256 17h78m18 0h59M972 503h65m245 12h62" stroke="#e87d86" stroke-width="2" opacity=".34"/>
+            </g>
+            <g class="hero-coin">
+              <image href="assets/bitcoin-coin.png" x="1410" y="764" width="78" height="47" class="coin-pixels"/>
+            </g>
+          </svg>
+        </div>
         <div class="shine" aria-hidden="true"></div>
         <div class="flies" aria-hidden="true"></div>
         <canvas aria-hidden="true" id="leaves"></canvas>
         <canvas aria-hidden="true" id="steam" width="32" height="56"></canvas>
         <button hidden class="laptop" aria-haspopup="dialog" aria-label="Explore projects on the laptop"><span>Open 3D gallery</span></button>
-        <button class="pet" type="button" aria-label="Pet the sleeping tabby"></button>
+        <button class="pet" type="button" aria-label="Pet the sleeping tabby. Right-click or use Shift F10 for an ear and tail twitch."></button>
       </div>
       <div class="shell intro">
         <p class="hello"><img src="assets/wave.svg" width="37" height="30" alt="">Hey, I’m</p>
@@ -227,6 +243,7 @@
         <div id="work">
           <details open><summary><span><b>Google</b>Google Student Ambassador</span><span>Nov 2026 – Present</span></summary><p>I run workshops at SRM IST and create content that helps students use Google Cloud in their own projects.</p></details>
           <details><summary><span><b>SpazorLabs</b>Growth Intern</span><span>Mar 2026 – Present</span></summary><p>I run growth experiments for AI products and look at how people respond to campaigns to decide what to try next.</p></details>
+          <details><summary><span><b>HighOnAI</b>Core Member</span><span>Community</span></summary><p>I support the HighOnAI developer community through learning sessions, builder initiatives and community events. <a href="https://x.com/Hello_HIGHONAI/status/2128519636690104630" target="_blank" rel="noopener noreferrer">View community post</a>.</p></details>
           <details><summary><span><b>99th Floor</b>Social Media Manager &amp; Core Member</span><span>May 2025 – Present</span></summary><p>I manage <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener noreferrer">@99thFloorIN</a> on X. As part of the core team, I cover events, coordinate announcements with partners and help host workshops, build days and hackathons.</p></details>
           <details><summary><span><b>LinksUs</b>Growth Intern, Founder’s Office</span><span>Jul 2025 – Mar 2026</span></summary><p>I worked with the founder’s office on market research, campaign experiments and understanding how users engaged with the product.</p></details>
           <details><summary><span><b>USDT Marketplace</b>Intern</span><span>Sep – Dec 2025</span></summary><p>I helped new users understand the marketplace through community conversations and educational social posts.</p></details>
@@ -240,14 +257,14 @@
     </section>
     <section class="shell section events" id="events" aria-labelledby="event-title">
       <div class="section-head">
-        <h2 id="event-title">Community<span>.</span></h2>
+        <h2 id="event-title">Beyond Code<span>.</span></h2>
         <div class="photo-controls">
           <button type="button" id="photo-prev" aria-label="Previous photos" aria-controls="roll">‹</button>
           <button type="button" id="photo-next" aria-label="Next photos" aria-controls="roll">›</button>
         </div>
       </div>
       <div class="photo-wrap">
-        <div id="roll" role="region" aria-label="Community photos. Open a photo to read its original post on X.">
+        <div id="roll" role="region" aria-label="Beyond Code photos. Open a photo to read its original post on X.">
           <div class="strip">
             <a class="moment moment-stellar" href="https://x.com/r_mayank_sen/status/1970495360218099918" rel="noopener noreferrer" target="_blank" aria-label="Stellar Vibe Check on X, opens in a new tab">
               <img src="assets/community/stellar.jpg" width="1200" height="900" alt="Group selfie at the Stellar community meetup" loading="lazy" decoding="async" draggable="false">
@@ -285,6 +302,10 @@
               <img src="assets/community/crypto.jpg" width="1200" height="900" alt="Developers gathered around a table at the Bitget Wallet meetup" loading="lazy" decoding="async" draggable="false">
               <span class="caption"><b>Crypto for India · Chennai</b></span>
             </a>
+            <a class="moment moment-highonai" href="https://x.com/Hello_HIGHONAI/status/2128519636690104630" rel="noopener noreferrer" target="_blank" aria-label="HighOnAI community post on X, opens in a new tab">
+              <img src="assets/community/highonai.webp" width="1600" height="900" alt="Group photo at a HighOnAI community gathering" loading="lazy" decoding="async" draggable="false">
+              <span class="caption"><b>HighOnAI</b></span>
+            </a>
             <a class="moment moment-localhost" href="https://x.com/r_mayank_sen/status/1910766388878454903" rel="noopener noreferrer" target="_blank" aria-label="LocalHost · Chennai on X, opens in a new tab">
               <img src="assets/community/localhost.jpg" width="1200" height="793" alt="Group photo of developers at the LocalHost Chennai meetup" loading="lazy" decoding="async" draggable="false">
               <span class="caption"><b>LocalHost · Chennai</b></span>
@@ -298,6 +319,12 @@
           <p class="when">Social Media Manager &amp; Core Member</p>
           <p>I run the 99th Floor X account. I work with event organizers across India to show developers what they can build, who they’ll meet and how to join.</p>
           <a href="https://x.com/99thFloorIN" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#twitter"/></svg>@99thFloorIN</a>
+          <div class="community-role">
+            <h3>HighOnAI</h3>
+            <p class="when">Core Member</p>
+            <p>I help bring AI builders together through learning sessions and community initiatives.</p>
+            <a href="https://x.com/Hello_HIGHONAI/status/2128519636690104630" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#twitter"/></svg>View community post</a>
+          </div>
         </div>
         <div class="partnerships">
           <h3>Partnership announcements</h3>

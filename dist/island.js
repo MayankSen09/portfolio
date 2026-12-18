@@ -126,6 +126,17 @@
     const t=random()*Math.PI*2;
     put(Math.round(21*Math.sin(t)),Math.round(6+random()*15),Math.round(16*Math.cos(t)),0xffdd7d);
   }
+  // A small, flat Bitcoin coin resting on the blanket.
+  const coinMark=['010100','111110','110011','111110','110011','111110','010100'];
+  for(let dx=-4;dx<=4;dx++)for(let dz=-4;dz<=4;dz++){
+    const radius=dx*dx+dz*dz;
+    if(radius>18)continue;
+    const x=17+dx,z=9+dz;
+    put(x,2,z,0xa85a1c);
+    put(x,3,z,radius>11?0xffcf62:0xe99a25);
+  }
+  for(let r=0;r<coinMark.length;r++)for(let c=0;c<6;c++)
+    if(coinMark[r][c]==='1')put(14+c,4,6+r,0xffe395);
   // Build only exposed faces, and bake contact shadows and occlusion.
   const shift=[[1,0,0],[0,1,0],[0,0,1]],litColors=[0xffdd7d,0xffbd43,0x8dffe2,0xf9a4ca,0xa388ff,0xffbf66];
   const high=new Map();

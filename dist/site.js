@@ -45,6 +45,44 @@
   [[5,19,9],[23,21,6],[32,12,9],[39,16,6],[51,8,8],[60,20,11],[14,13,5],[52,24,6],[96,18,9],[43,14,4],[2,37,6],[69,13,6]].forEach(([x,y,d],n)=>light('.sky',x,y,d,2.1+n%4,n*1.79));
   [[31,86],[45,72],[39,64],[55,85],[70,61],[89,54],[94,72],[97,48],[76,57],[81,81],[57,53],[25,79],[46,88],[66,73],[37,76]].forEach(([x,y],n)=>light('.flies',x,y,2+n%3,4+n%4,n*1.311));
   const pet = $('.pet');
+  const sceneEffects = $('.scene-effects');
+  let stretchTimer;
+  function stretchCat(){
+    clearTimeout(stretchTimer);
+    sceneEffects.classList.remove('cat-stretch');
+    // Restart the animation even when the cat is clicked again mid-stretch.
+    void sceneEffects.getBoundingClientRect();
+    sceneEffects.classList.add('cat-stretch');
+    stretchTimer=setTimeout(()=>{
+      sceneEffects.classList.remove('cat-stretch');
+      },1500);
+  }
+  const hero = $('.hero');
+  let lastStretch = -Infinity;
+  function overCat(event){
+    const rect=pet.getBoundingClientRect();
+    if(!rect.width||!rect.height)return false;
+    const x=(event.clientX-rect.left)/rect.width*2-1;
+    const y=(event.clientY-rect.top)/rect.height*2-1;
+    return x*x+y*y<=1;
+  }
+  function activateCat(){
+    const now=performance.now();
+    if(now-lastStretch<180)return;
+    lastStretch=now;
+    stretchCat();
+  }
+  // Capture at the hero so decorative layers cannot swallow right-clicks.
+  hero.addEventListener('pointerdown',e=>{
+    if(e.button===2 && overCat(e))activateCat();
+  },true);
+  hero.addEventListener('contextmenu',e=>{
+    if(e.target===pet || overCat(e)){
+      e.preventDefault();
+      activateCat();
+    }
+  },true);
+  pet.addEventListener('click',activateCat);
   pet.addEventListener('click',()=>{
     if(pet.childElementCount>=9)return;
     for(let n=0;n<3;n++){

@@ -75,9 +75,9 @@ print('Passed for',len(projects),'projects and',len(signed),'integrity-checked f
 
 # Every photograph belongs to a distinct source post. Keep the scan view
 # inside the contact dialog, with no downloadable contact or QR link.
-posts=re.findall(r'<a class="moment [^"]+" href="(https://x.com/(?:r_mayank_sen|99thFloorIN)/status/[0-9]+)"',html)
+posts=re.findall(r'<a class="moment [^"]+" href="(https://x.com/(?:r_mayank_sen|99thFloorIN|Hello_HIGHONAI)/status/[0-9]+)"',html)
 photos=re.findall(r'<img src="(assets/community/[^"]+)"',html)
-assert len(set(posts)) == len(photos) == len(set(photos)) == 10
+assert len(set(posts)) == len(photos) == len(set(photos)) == 11
 contact=html.split('<section class="contact"',1)[1].split('<dialog id="gallery"',1)[0]
 assert ' download' not in contact and 'avatar.png' not in contact
 assert '<div id="scan-view" class="code-block" hidden>' in contact

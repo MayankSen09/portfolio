@@ -32,6 +32,3 @@ Path(__file__).with_name('_headers').write_bytes(("/*\n"
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n"
 ).encode('utf-8'))
 
-
-# Copy host-compatible headers into the publish directory.
-(dist / '_headers').write_bytes(Path(__file__).with_name('_headers').read_bytes())
