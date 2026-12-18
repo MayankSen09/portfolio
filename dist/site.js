@@ -219,20 +219,6 @@
   const indiaTime = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
   function time(){ $('#clock').textContent=indiaTime.format(new Date())+' IST' }
   time();setInterval(time,15000);
-  let copyTimer;
-  $('#copy').addEventListener('click',async()=>{
-    const address=$('.email-line a'),status=$('.copy-state');
-    clearTimeout(copyTimer);
-    try{
-      await navigator.clipboard.writeText(address.textContent);
-      status.textContent='Email copied';
-    }catch{
-      const range=document.createRange(),sel=window.getSelection();
-      range.selectNodeContents(address);sel.removeAllRanges();sel.addRange(range);
-      status.textContent='Email selected. Use your copy command.';
-    }
-    copyTimer=setTimeout(()=>status.textContent='',3000);
-  });
 
   // A quiet, original arpeggio. Create the audio graph only after opt-in.
   const sound=$('.sound'),label=$('.sound-label');
