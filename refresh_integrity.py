@@ -16,8 +16,8 @@ text = re.sub(r'(<(?:script defer src|link rel="stylesheet" href)="([a-zA-Z0-9.-
 assert len(allowed) == len(re.findall('<script',text)) > 0
 # Keep same-origin loading compatible with browsers without external CSP hashes.
 # Every script and stylesheet above is pinned separately using SRI.
-policy = ("default-src 'none'; script-src 'self'"
-          + "; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none';"
+policy = ("default-src 'none'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms"
+          + "; style-src 'self'; font-src 'self'; img-src 'self' https://*.clarity.ms https://c.bing.com; connect-src https://*.clarity.ms https://c.bing.com;"
           + " object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';"
           + " script-src-attr 'none'; style-src-attr 'none'; worker-src 'none'")
 text = re.sub('(<meta http-equiv="Content-Security-Policy" content=")[^"]*',lambda m:m.group(1)+policy,text)

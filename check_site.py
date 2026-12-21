@@ -51,8 +51,9 @@ Inspect().feed(html)
 assert not (refs-ids), refs-ids
 assert len(projects)==8
 assert destinations <= {'www.linkedin.com','x.com','luma.com','github.com','linktr.ee'}, destinations
-for name in ('default-src','frame-src','connect-src','base-uri','form-action','object-src'):
+for name in ('default-src','frame-src','base-uri','form-action','object-src'):
     assert name + " 'none'" in html
+assert 'connect-src https://*.clarity.ms https://c.bing.com' in html
 assert 'unsafe-inline' not in html and 'unsafe-eval' not in html
 assert 'name="referrer" content="no-referrer"' in html
 for path in root.glob('*.css'):
@@ -67,7 +68,8 @@ for path in root.glob('*.js'):
     for url in re.findall(r"https://[^'\s]+",js):
         assert urlsplit(url).hostname in {
             'fitgen-x-ai.vercel.app','sentinel-protocol-dashboard.vercel.app',
-            'secure-wipe-omega.vercel.app','hospital-management-mayanksen09-r-mayank-sens-projects.vercel.app'
+            'secure-wipe-omega.vercel.app','hospital-management-mayanksen09-r-mayank-sens-projects.vercel.app',
+            'www.clarity.ms'
         }, url
 assert set(signed)=={f.name for f in root.iterdir() if f.suffix in {'.js','.css'}}
 print('Passed for',len(projects),'projects and',len(signed),'integrity-checked files. All local assets and fragment links resolve.')

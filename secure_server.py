@@ -5,8 +5,8 @@ from urllib.parse import unquote, urlsplit
 import argparse
 
 ROOT = Path(__file__).resolve().parent / 'dist'
-POLICY = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
-          "img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; "
+POLICY = ("default-src 'none'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; font-src 'self'; "
+          "img-src 'self' https://*.clarity.ms https://c.bing.com; connect-src https://*.clarity.ms https://c.bing.com; object-src 'none'; frame-src 'none'; "
           "base-uri 'none'; form-action 'none'; script-src-attr 'none'; "
           "style-src-attr 'none'; worker-src 'none'; frame-ancestors 'none'")
 TYPES = {
